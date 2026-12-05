@@ -2,9 +2,9 @@
   "name": "calcquest",
   "private": true,
   "scripts": {
-    "postinstall": "npm --prefix calculadora-rpg-pixel-art install",
-    "dev": "npm --prefix calculadora-rpg-pixel-art run dev",
-    "build": "npm --prefix calculadora-rpg-pixel-art run build",
-    "start": "npm --prefix calculadora-rpg-pixel-art run start"
+    "postinstall": "cd calculadora-rpg-pixel-art && npm install",
+    "dev": "cd calculadora-rpg-pixel-art && npm run dev",
+    "build": "cd calculadora-rpg-pixel-art && npm run build",
+    "start": "cd calculadora-rpg-pixel-art && npm run start"
   }
 }
