@@ -1,6 +1,5 @@
 [build]
-command = "npx next build"
-publish = "out"
+command = "next build"
 
 [[plugins]]
 package = "@netlify/plugin-nextjs"

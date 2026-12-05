@@ -18,10 +18,13 @@
 
 - Eliminado por completo el modo multijugador/online "Rooms" (panel abajo a la izquierda) porque no funcionaba y el usuario lo consideró inútil.
 - La eliminación no afectó: calculadora, jefes secretos ni logros.
-- Proyecto Next.js; la app vivía en la subcarpeta `calculadora-rpg-pixel-art/`, lo que rompía el despliegue (buscaba `next` en la raíz). Solución: mover todos los archivos (páginas, componentes, imágenes, sonidos, configuración) a la raíz y eliminar la subcarpeta para evitar duplicados. La compilación desde la raíz funciona; usuario pendiente de reintentar despliegue.
+- Proyecto Next.js; la app vivía en la subcarpeta `calculadora-rpg-pixel-art/`, lo que rompía el despliegue (buscaba `next` en la raíz). Solución: mover todos los archivos (páginas, componentes, imágenes, sonidos, configuración) a la raíz y eliminar la subcarpeta para evitar duplicados. La compilación desde la raíz funciona.
+- Despliegue en Netlify: el `netlify.toml` estaba configurado para export estático (`publish: out`), pero el sitio incluye rutas dinámicas (`/api/admin` con server-render), por lo que la compilación pasaba pero el plugin fallaba al no encontrar `out/`. Corregido a modo servidor (App Router de Next.js en Netlify). Compilación de Next.js verificada OK tras el cambio.
+- Nota: el sitio tiene una ruta `/admin` protegida por `/api/admin` (propósito sin confirmar).
 
 ## Open questions & assumptions
 
 - Supuesto: no hay intención de reintroducir funcionalidad online/multijugador a futuro.
 - Pendiente confirmar qué es exactamente la "calculadora" dentro del juego y su rol en la mecánica principal.
-- Pendiente confirmar que el despliegue funciona tras mover la app a la raíz.
+- Pendiente: reintentar el despliegue en Netlify tras cambiar al modo servidor; confirmar que funciona en producción.
+- Pendiente aclarar el propósito/rol de la ruta `/admin` y su API.
